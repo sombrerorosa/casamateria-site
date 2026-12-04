@@ -33,10 +33,10 @@ const HABITAR: any = {
   ubicacion: 'Fincas de San Vicente',
   heroSubtitulo: '300 m² · lote de 3.000 m² · 3 dormitorios · playroom|office',
   heroImage: null,
-  conceptoTexto: 'Hay casas que se ocupan y casas que se habitan. Esta es de las segundas.\n\nAcá el living no termina en una pared — sigue en la galería, baja al jardín, se estira sobre los 3.000 m². El límite entre estar adentro y estar afuera, simplemente, no existe.',
+  conceptoTexto: 'Hay casas que se ocupan y casas que se habitan. Esta es de las segundas.',
   casaEyebrow: 'La casa · 300 m² construidos',
   casaTitulo: 'Materiales que se sienten antes de nombrarse.',
-  casaTexto1: 'Una construcción pensada para durar y para reponer. Losa radiante full en toda la planta: el piso tibio bajo los pies en invierno, sin un radiador a la vista. Pisos nobles, carpinterías que enmarcan el verde, y una circulación que siempre te devuelve a la luz.',
+  casaTexto1: 'Una construcción pensada para durar y para reponer. Losa radiante full en toda la planta, pisos nobles, carpinterías que enmarcan el verde, y una circulación que siempre te devuelve a la luz.',
   casaTexto2: 'Tres dormitorios, uno en suite con vestidor, ambientes generosos y una cocina que es el centro real de la casa — no un apéndice. Cada decisión constructiva está del lado de quien va a vivir acá, no del lado del catálogo.',
   casaImagenes: [],
   casaDetalles: [
@@ -261,7 +261,6 @@ const ubicacionCercanos = p.ubicacionCercanos?.length ? p.ubicacionCercanos : []
   /* ═══════════ REUSABLE ═══════════ */
   .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 4rem); }
   .s { padding: clamp(5rem, 12vh, 9rem) 0; position: relative; }
-  .rule { width: 48px; height: 1px; background: var(--accent); opacity: 0.6; }
   .sec-head { max-width: 720px; margin-bottom: clamp(2.5rem, 5vh, 4rem); }
   .sec-head .eyebrow { display: block; margin-bottom: 1.4rem; }
   .sec-title {
@@ -278,23 +277,6 @@ const ubicacionCercanos = p.ubicacionCercanos?.length ? p.ubicacionCercanos : []
   .body { font-size: 17px; line-height: 1.9; color: var(--mid); max-width: 56ch; }
   .body + .body { margin-top: 1.1rem; }
   .body strong { color: var(--carbon); font-weight: 500; }
-
-  /* ═══════════ CONCEPTO ═══════════ */
-  .manifesto { background: var(--carbon); color: var(--crema); }
-  .manifesto .wrap { display: grid; grid-template-columns: 0.4fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-  .manifesto .eyebrow { color: var(--piedra); }
-  .manifesto-text {
-    font-family: 'Cormorant Garamond', serif; font-weight: 300;
-    font-size: clamp(26px, 3.6vw, 46px); line-height: 1.42; letter-spacing: -0.01em;
-    color: var(--crema); white-space: pre-line;
-  }
-  .manifesto-text em { font-style: italic; color: var(--piedra); }
-  .manifesto-sign {
-    margin-top: 2.6rem;
-    font-family: 'Cormorant Garamond', serif; font-style: italic;
-    font-size: 17px; color: rgba(200,187,168,0.5);
-  }
-  @media (max-width: 760px) { .manifesto .wrap { grid-template-columns: 1fr; gap: 1.6rem; } }
 
   /* ═══════════ LA CASA ═══════════ */
   .casa-top { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,5vw,4.5rem); align-items: end; }
@@ -438,6 +420,11 @@ const ubicacionCercanos = p.ubicacionCercanos?.length ? p.ubicacionCercanos : []
     font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300;
     font-size: clamp(19px,2.2vw,24px); line-height: 1.45; color: var(--piedra);
     border-top: 1px solid rgba(200,187,168,0.16); padding-top: 1.4rem; margin-top: auto;
+  }
+  .casa-quote {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300;
+    font-size: clamp(18px,2vw,22px); line-height: 1.5; color: var(--accent-text);
+    margin: 0.8rem 0 0.2rem; max-width: 34ch;
   }
   @media (max-width: 760px) { .perfil-grid { grid-template-columns: 1fr; } }
 
@@ -662,7 +649,6 @@ const ubicacionCercanos = p.ubicacionCercanos?.length ? p.ubicacionCercanos : []
   <a href="/" class="nav-logo">Casa <em>Materia</em></a>
   <div class="nav-right">
     <div class="nav-links">
-      <a href="#concepto">Concepto</a>
       <a href="#casa">La casa</a>
       <a href="#exterior">El exterior</a>
       <a href="#galeria">Galería</a>
@@ -750,18 +736,33 @@ const ubicacionCercanos = p.ubicacionCercanos?.length ? p.ubicacionCercanos : []
   </div>
 </section>
 
-<!-- CONCEPTO -->
-<section class="s manifesto" id="concepto">
+<!-- FICHA TÉCNICA -->
+<section class="s ficha" id="ficha">
   <div class="wrap">
-    <div data-reveal>
-      <span class="eyebrow">El concepto</span>
-      <div class="rule" style="margin-top:1.4rem;background:var(--piedra);opacity:0.4"></div>
+    <div class="sec-head" style="margin-bottom:0" data-reveal>
+      <span class="eyebrow">Ficha técnica</span>
+      <h2 class="sec-title">Los números, sin <em>vueltas.</em></h2>
+      {precio && (
+        <div class="price-card" data-reveal data-delay="1">
+          <span class="eyebrow">Valor de publicación</span>
+          <div class="amount">{precio}</div>
+          {p.ubicacion && <p class="note">{p.ubicacion} · Comercializa Casa Materia.</p>}
+        </div>
+      )}
     </div>
-    <div>
-      <p class="manifesto-text" data-reveal data-delay="1">{p.conceptoTexto || ''}</p>
-      <p class="manifesto-sign" data-reveal data-delay="2">Casa Materia presenta — {titulo}.</p>
-      <a href="#visita" class="sec-cta on-dark" data-reveal data-delay="2">Agendar visita privada <span class="arrow">→</span></a>
-    </div>
+    {ficha.length > 0 && (
+      <div data-reveal data-delay="1">
+        <div class="ficha-spec">
+          {ficha.map((f: any) => (
+            <div class="ficha-row">
+              <span class="k">{f.clave}</span>
+              <span class="v">{f.valor}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+    <a href="#visita" class="sec-cta" data-reveal>Agendar visita privada <span class="arrow">→</span></a>
   </div>
 </section>
 
@@ -771,6 +772,7 @@ const ubicacionCercanos = p.ubicacionCercanos?.length ? p.ubicacionCercanos : []
     <div class="casa-top">
       <div class="sec-head" style="margin-bottom:0" data-reveal>
         {p.casaEyebrow && <span class="eyebrow">{p.casaEyebrow}</span>}
+        {p.conceptoTexto && <p class="casa-quote">{p.conceptoTexto}</p>}
         <h2 class="sec-title">{p.casaTitulo || ''}</h2>
       </div>
       <div data-reveal data-delay="1">
@@ -968,36 +970,6 @@ const ubicacionCercanos = p.ubicacionCercanos?.length ? p.ubicacionCercanos : []
   </div>
 </section>
 
-<!-- FICHA TÉCNICA -->
-<section class="s ficha" id="ficha">
-  <div class="wrap">
-    <div class="sec-head" style="margin-bottom:0" data-reveal>
-      <span class="eyebrow">Ficha técnica</span>
-      <h2 class="sec-title">Los números, sin <em>vueltas.</em></h2>
-      {precio && (
-        <div class="price-card" data-reveal data-delay="1">
-          <span class="eyebrow">Valor de publicación</span>
-          <div class="amount">{precio}</div>
-          {p.ubicacion && <p class="note">{p.ubicacion} · Comercializa Casa Materia.</p>}
-        </div>
-      )}
-    </div>
-    {ficha.length > 0 && (
-      <div data-reveal data-delay="1">
-        <div class="ficha-spec">
-          {ficha.map((f: any) => (
-            <div class="ficha-row">
-              <span class="k">{f.clave}</span>
-              <span class="v">{f.valor}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    )}
-    <a href="#visita" class="sec-cta" data-reveal>Agendar visita privada <span class="arrow">→</span></a>
-  </div>
-</section>
-
 <!-- UBICACIÓN -->
 <section class="s ubicacion" id="ubicacion">
   <div class="wrap">
@@ -1092,7 +1064,6 @@ const ubicacionCercanos = p.ubicacionCercanos?.length ? p.ubicacionCercanos : []
       <div class="foot-cols">
         <div class="foot-col">
           <div class="h">Proyecto</div>
-          <a href="#concepto">El concepto</a>
           <a href="#casa">La casa</a>
           <a href="#exterior">El exterior</a>
           <a href="#galeria">Galería</a>
